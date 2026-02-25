@@ -1,6 +1,6 @@
 @InventoryServerApp_HostAddress = http://localhost:5286
 
-GET {{InventoryServerApp_HostAddress}}/weatherforecast/
+GET {{InventoryServerApp_HostAddress}}/api/products
 Accept: application/json
 
 ###

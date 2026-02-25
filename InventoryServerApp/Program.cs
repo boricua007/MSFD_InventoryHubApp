@@ -11,25 +11,54 @@ builder.Services.AddCors(options =>
     });
 });
 
+// Configure JSON serialization options for camelCase (industry standard)
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
+    options.SerializerOptions.WriteIndented = true;
+});
+
 var app = builder.Build();
 
 // Use CORS
 app.UseCors("AllowBlazorClient");
 
 app.MapGet("/api/products", () =>
-
 {
-
-    return new[]
-
+    var products = new[]
     {
-
-        new { Id = 1, Name = "Laptop", Price = 1200.50, Stock = 25 },
-
-        new { Id = 2, Name = "Headphones", Price = 50.00, Stock = 100 }
-
+        new 
+        { 
+            Id = 1, 
+            Name = "Laptop", 
+            Price = 1200.50m, 
+            Stock = 25,
+            Category = new 
+            { 
+                Id = 1, 
+                Name = "Electronics", 
+                Description = "Electronic devices and gadgets" 
+            }
+        },
+        new 
+        { 
+            Id = 2, 
+            Name = "Headphones", 
+            Price = 50.00m, 
+            Stock = 100,
+            Category = new 
+            { 
+                Id = 2, 
+                Name = "Audio", 
+                Description = "Audio equipment and accessories" 
+            }
+        }
     };
-
-});
+    
+    return Results.Ok(products);
+})
+.Produces<object[]>(StatusCodes.Status200OK)
+.WithName("GetProducts")
+.WithTags("Products");
 
 app.Run();
