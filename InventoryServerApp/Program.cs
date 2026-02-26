@@ -3,6 +3,7 @@
 // Efficiency Gain: Reduced setup time from hours to minutes with auto-completion
 
 using Shared.Models; // Performance: Use shared models to reduce duplication
+using Microsoft.Extensions.Caching.Memory; // Required for cache extension methods
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,12 +44,13 @@ app.UseCors("AllowBlazorClient");
 // Copilot Contribution: Auto-generated RESTful endpoint with proper HTTP verb and route structure
 // Efficiency Improvement: Suggested nested object structure for complex data relationships
 // Performance Optimization Step 3: Implemented caching to minimize server load
-app.MapGet("/api/products", (Microsoft.Extensions.Caching.Memory.IMemoryCache cache, HttpContext context) =>
+app.MapGet("/api/products", (IMemoryCache cache, HttpContext context) =>
 {
     // Copilot Optimization: Use memory cache to store frequently accessed data
     const string cacheKey = "products_list";
     
-    if (!cache.TryGetValue(cacheKey, out Product[]? products))
+    // Performance: Check if data is already in cache
+    if (!cache.TryGetValue(cacheKey, out Product[]? products) || products == null)
     {
         // Cache miss - generate data using shared Product models
         // Performance: Strongly-typed models reduce serialization overhead
