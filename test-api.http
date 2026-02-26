@@ -1,0 +1,9 @@
+### Test InventoryHub API Endpoints
+
+@baseUrl = http://localhost:5286
+
+### Get all products
+GET {{baseUrl}}/api/products
+Accept: application/json
+
+###

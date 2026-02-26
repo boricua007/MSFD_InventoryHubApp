@@ -11,4 +11,9 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="9.0.1" PrivateAssets="all" />
   </ItemGroup>
 
+  <!-- Performance Optimization: Reference shared models to reduce duplication -->
+  <ItemGroup>
+    <Compile Include="..\Shared\Product.cs" Link="Models\Product.cs" />
+  </ItemGroup>
+
 </Project>
