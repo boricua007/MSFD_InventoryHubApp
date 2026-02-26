@@ -1,7 +1,7 @@
 # Activity 4: Reflective Summary - Using Microsoft Copilot for Full-Stack Development
 
 ## Overview
-This reflection documents my experience using Microsoft Copilot throughout Activities 1-4 of building the Inventory Hub Application, a full-stack solution with a Blazor WebAssembly front-end and ASP.NET Core Minimal API back-end.
+This reflection documents my experience using Microsoft Copilot throughout Activities 1-4 of building the Inventory Hub Application, a full-stack solution with a Blazor WebAssembly front-end and ASP.NET Core Minimal API back-end. 
 
 ---
 
